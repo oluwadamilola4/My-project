@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Image Resizer - ToolNova</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6fb;
+margin:0;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:40px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+background:#1e2a38;
+color:white;
+border:none;
+padding:12px;
+width:100%;
+cursor:pointer;
+}
+
+button:hover{
+background:#32465a;
+}
+
+canvas{
+margin-top:20px;
+max-width:100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Image Resizer</h1>
+
+<input type="file" id="upload">
+
+<input type="number" id="width" placeholder="Enter width (px)">
+
+<input type="number" id="height" placeholder="Enter height (px)">
+
+<button onclick="resizeImage()">Resize Image</button>
+
+<canvas id="canvas"></canvas>
+
+</div>
+
+<script>
+
+function resizeImage(){
+
+let file=document.getElementById("upload").files[0];
+
+let width=document.getElementById("width").value;
+let height=document.getElementById("height").value;
+
+let reader=new FileReader();
+
+reader.onload=function(e){
+
+let img=new Image();
+
+img.onload=function(){
+
+let canvas=document.getElementById("canvas");
+let ctx=canvas.getContext("2d");
+
+canvas.width=width;
+canvas.height=height;
+
+ctx.drawImage(img,0,0,width,height);
+
+}
+
+img.src=e.target.result;
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Random Number Generator - ToolNova</title>
+
+<link rel="stylesheet" href="../../css/tools.css">
+
+<style>
+
+.container{
+max-width:600px;
+margin:auto;
+padding:30px;
+text-align:center;
+}
+
+input{
+padding:10px;
+margin:10px;
+width:120px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+button{
+padding:10px 20px;
+background:#1e2a38;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+font-size:24px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Random Number Generator</h1>
+
+<p>Generate a random number between two values.</p>
+
+<input type="number" id="min" placeholder="Min">
+
+<input type="number" id="max" placeholder="Max">
+
+<br>
+
+<button onclick="generate()">Generate</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function generate(){
+
+let min=parseInt(document.getElementById("min").value);
+
+let max=parseInt(document.getElementById("max").value);
+
+if(isNaN(min)||isNaN(max)){
+document.getElementById("result").innerText="Enter valid numbers";
+return;
+}
+
+let num=Math.floor(Math.random()*(max-min+1))+min;
+
+document.getElementById("result").innerText=num;
+
+}
+
+</script>
+
+</body>
+</html>

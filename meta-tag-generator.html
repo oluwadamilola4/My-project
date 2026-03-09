@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Meta Tag Generator - ToolNova</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6fb;
+margin:0;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:40px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+background:#1e2a38;
+color:white;
+border:none;
+padding:12px;
+width:100%;
+cursor:pointer;
+}
+
+textarea{
+height:150px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Meta Tag Generator</h1>
+
+<input type="text" id="title" placeholder="Website Title">
+
+<input type="text" id="description" placeholder="Website Description">
+
+<input type="text" id="keywords" placeholder="Keywords (comma separated)">
+
+<input type="text" id="author" placeholder="Author Name">
+
+<button onclick="generate()">Generate Meta Tags</button>
+
+<textarea id="result" placeholder="Meta tags will appear here"></textarea>
+
+</div>
+
+<script>
+
+function generate(){
+
+let title=document.getElementById("title").value;
+let description=document.getElementById("description").value;
+let keywords=document.getElementById("keywords").value;
+let author=document.getElementById("author").value;
+
+let meta=`
+<title>${title}</title>
+<meta name="description" content="${description}">
+<meta name="keywords" content="${keywords}">
+<meta name="author" content="${author}">
+`;
+
+document.getElementById("result").value=meta;
+
+}
+
+</script>
+
+</body>
+</html>

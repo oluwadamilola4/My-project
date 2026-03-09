@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Age Calculator - ToolNova</title>
+
+<link rel="stylesheet" href="../../css/tools.css">
+
+<style>
+
+.container{
+max-width:600px;
+margin:auto;
+padding:30px;
+text-align:center;
+}
+
+input{
+padding:12px;
+font-size:16px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+background:#1e2a38;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Age Calculator</h1>
+
+<p>Calculate your age from your date of birth.</p>
+
+<input type="date" id="dob">
+
+<br>
+
+<button onclick="calculateAge()">Calculate Age</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function calculateAge(){
+
+let dob=document.getElementById("dob").value;
+
+if(!dob){
+document.getElementById("result").innerText="Please select your birth date.";
+return;
+}
+
+let birthDate=new Date(dob);
+
+let today=new Date();
+
+let age=today.getFullYear()-birthDate.getFullYear();
+
+let month=today.getMonth()-birthDate.getMonth();
+
+if(month<0 || (month===0 && today.getDate()<birthDate.getDate())){
+age--;
+}
+
+document.getElementById("result").innerText="You are "+age+" years old.";
+
+}
+
+</script>
+
+</body>
+</html>

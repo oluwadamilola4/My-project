@@ -1,0 +1,28 @@
+.tool-container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.tool-input{
+width:100%;
+padding:10px;
+margin-top:10px;
+}
+
+.tool-button{
+margin-top:15px;
+padding:10px 20px;
+background:#1e2a38;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.tool-result{
+margin-top:20px;
+font-weight:bold;
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>QR Code Generator - ToolNova</title>
+
+<link rel="stylesheet" href="../../css/tools.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+
+.container{
+max-width:700px;
+margin:auto;
+padding:30px;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:12px;
+font-size:16px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+button{
+margin-top:15px;
+padding:12px 20px;
+background:#1e2a38;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+#qrcode{
+margin-top:25px;
+display:flex;
+justify-content:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>QR Code Generator</h1>
+
+<p>Convert text or links into QR codes instantly.</p>
+
+<input type="text" id="qrText" placeholder="Enter URL or text">
+
+<button onclick="generateQR()">Generate QR Code</button>
+
+<div id="qrcode"></div>
+
+</div>
+
+<script>
+
+function generateQR(){
+
+let text = document.getElementById("qrText").value;
+
+let qrContainer = document.getElementById("qrcode");
+
+qrContainer.innerHTML="";
+
+new QRCode(qrContainer,{
+text:text,
+width:200,
+height:200
+});
+
+}
+
+</script>
+
+</body>
+</html>

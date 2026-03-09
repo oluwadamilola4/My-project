@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Keyword Density Checker - ToolNova</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6fb;
+margin:0;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:40px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+}
+
+textarea{
+width:100%;
+height:200px;
+padding:10px;
+}
+
+button{
+background:#1e2a38;
+color:white;
+border:none;
+padding:12px;
+width:100%;
+margin-top:10px;
+cursor:pointer;
+}
+
+#result{
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Keyword Density Checker</h1>
+
+<textarea id="text" placeholder="Paste your article text here"></textarea>
+
+<button onclick="checkDensity()">Check Keyword Density</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function checkDensity(){
+
+let text=document.getElementById("text").value.toLowerCase();
+
+let words=text.match(/\b\w+\b/g);
+
+let total=words.length;
+
+let count={};
+
+words.forEach(function(word){
+
+count[word]=(count[word]||0)+1;
+
+});
+
+let result="";
+
+for(let word in count){
+
+let density=((count[word]/total)*100).toFixed(2);
+
+result+=word+" : "+density+"%<br>";
+
+}
+
+document.getElementById("result").innerHTML=result;
+
+}
+
+</script>
+
+</body>
+</html>

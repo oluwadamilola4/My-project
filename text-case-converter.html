@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Text Case Converter - ToolNova</title>
+
+<link rel="stylesheet" href="../../css/tools.css">
+
+<style>
+
+.container{
+max-width:800px;
+margin:auto;
+padding:30px;
+}
+
+textarea{
+width:100%;
+height:220px;
+padding:15px;
+font-size:16px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.buttons{
+margin-top:20px;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:#1e2a38;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2f4056;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Text Case Converter</h1>
+
+<p>Convert text between uppercase, lowercase, capitalized and sentence case.</p>
+
+<textarea id="text" placeholder="Paste your text here..."></textarea>
+
+<div class="buttons">
+
+<button onclick="upperCase()">UPPERCASE</button>
+
+<button onclick="lowerCase()">lowercase</button>
+
+<button onclick="capitalizeCase()">Capitalize Case</button>
+
+<button onclick="sentenceCase()">Sentence case</button>
+
+</div>
+
+</div>
+
+<script>
+
+function upperCase(){
+
+let text = document.getElementById("text");
+
+text.value = text.value.toUpperCase();
+
+}
+
+function lowerCase(){
+
+let text = document.getElementById("text");
+
+text.value = text.value.toLowerCase();
+
+}
+
+function capitalizeCase(){
+
+let text = document.getElementById("text");
+
+text.value = text.value.replace(/\b\w/g,function(l){
+
+return l.toUpperCase();
+
+});
+
+}
+
+function sentenceCase(){
+
+let text = document.getElementById("text");
+
+text.value = text.value.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,function(c){
+
+return c.toUpperCase();
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>CSS Minifier - ToolNova</title>
+
+<link rel="stylesheet" href="../../css/tools.css">
+
+<style>
+
+.container{
+max-width:900px;
+margin:auto;
+padding:30px;
+}
+
+textarea{
+width:100%;
+height:220px;
+padding:15px;
+font-size:15px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+background:#1e2a38;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+#output{
+margin-top:20px;
+background:#f4f6fb;
+padding:15px;
+border-radius:6px;
+white-space:pre-wrap;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>CSS Minifier</h1>
+
+<p>Minify your CSS by removing spaces, comments, and line breaks.</p>
+
+<textarea id="cssInput" placeholder="Paste your CSS code here..."></textarea>
+
+<br>
+
+<button onclick="minifyCSS()">Minify CSS</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function minifyCSS(){
+
+let css = document.getElementById("cssInput").value;
+
+css = css.replace(/\/\*[\s\S]*?\*\//g, "");
+
+css = css.replace(/\n/g,"");
+
+css = css.replace(/\s{2,}/g," ");
+
+css = css.replace(/\s*{\s*/g,"{");
+
+css = css.replace(/\s*}\s*/g,"}");
+
+css = css.replace(/\s*;\s*/g,";");
+
+css = css.replace(/\s*:\s*/g,":");
+
+css = css.replace(/\s*,\s*/g,",");
+
+document.getElementById("output").innerText = css;
+
+}
+
+</script>
+
+</body>
+</html>
